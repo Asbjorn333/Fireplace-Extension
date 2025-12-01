@@ -2,7 +2,7 @@
   "name": "fireplace-extension",
   "displayName": "Fireplace",
   "description": "Cozy fireplace webview in the sidebar and panel—click to pause, and pick from your own videos.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "publisher": "Asbjorn333",
   "license": "MIT",
   "icon": "media/fireplace-icon.png",
