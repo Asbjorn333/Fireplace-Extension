@@ -1,0 +1,87 @@
+{
+  "name": "fireplace-extension",
+  "displayName": "Fireplace",
+  "description": "Cozy fireplace webview in the sidebar and panel—click to pause, and pick from your own videos.",
+  "version": "1.0.0",
+  "publisher": "Asbjorn333",
+  "license": "MIT",
+  "icon": "media/fireplace-icon.png",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "fireplace",
+    "ambient",
+    "video",
+    "cozy",
+    "relax"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onView:fireplace.sidebar",
+    "onView:fireplace.panel",
+    "onCommand:fireplace.showPanel",
+    "onCommand:fireplace.chooseVideo"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "fireplace.showPanel",
+        "title": "Fireplace: Show Panel"
+      },
+      {
+        "command": "fireplace.chooseVideo",
+        "title": "Fireplace: Choose Video"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "fireplace.chooseVideo",
+          "when": "view == fireplace.sidebar",
+          "group": "navigation@1"
+        },
+        {
+          "command": "fireplace.chooseVideo",
+          "when": "view == fireplace.panel",
+          "group": "navigation@1"
+        }
+      ]
+    },
+    "viewsContainers": {
+      "panel": [
+        {
+          "id": "fireplacePanel",
+          "title": "Fireplace",
+          "icon": "media/fire-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "explorer": [
+        {
+          "id": "fireplace.sidebar",
+          "type": "webview",
+          "name": "Fireplace"
+        }
+      ],
+      "fireplacePanel": [
+        {
+          "id": "fireplace.panel",
+          "type": "webview",
+          "name": "Fireplace"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "package": "vsce package",
+    "lint": "echo \"No lint configured\""
+  },
+  "devDependencies": {
+    "vsce": "^2.15.0"
+  }
+}
