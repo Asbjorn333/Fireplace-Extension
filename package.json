@@ -1,8 +1,8 @@
 {
   "name": "fireplace-extension",
   "displayName": "Fireplace",
-  "description": "Cozy fireplace webview in the sidebar and panel—click to pause, and pick from your own videos.",
-  "version": "1.0.1",
+  "description": "A cozy fireplace for your VS Code sidebar, panel, or editor, with support for floating windows.",
+  "version": "1.1.0",
   "publisher": "Asbjorn333",
   "license": "MIT",
   "icon": "media/fireplace-icon.png",
@@ -27,7 +27,10 @@
   "activationEvents": [
     "onView:fireplace.sidebar",
     "onView:fireplace.panel",
+    "onWebviewPanel:fireplace.editor",
     "onCommand:fireplace.showPanel",
+    "onCommand:fireplace.openEditor",
+    "onCommand:fireplace.chooseSound",
     "onCommand:fireplace.chooseVideo"
   ],
   "contributes": {
@@ -37,20 +40,24 @@
         "title": "Fireplace: Show Panel"
       },
       {
+        "command": "fireplace.openEditor",
+        "title": "Fireplace: Open in Editor",
+        "icon": "$(open-preview)"
+      },
+      {
         "command": "fireplace.chooseVideo",
         "title": "Fireplace: Choose Video"
+      },
+      {
+        "command": "fireplace.chooseSound",
+        "title": "Fireplace: Choose Sound"
       }
     ],
     "menus": {
       "view/title": [
         {
-          "command": "fireplace.chooseVideo",
-          "when": "view == fireplace.sidebar",
-          "group": "navigation@1"
-        },
-        {
-          "command": "fireplace.chooseVideo",
-          "when": "view == fireplace.panel",
+          "command": "fireplace.openEditor",
+          "when": "view == fireplace.sidebar || view == fireplace.panel",
           "group": "navigation@1"
         }
       ]
